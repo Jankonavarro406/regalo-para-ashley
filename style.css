@@ -1,0 +1,587 @@
+
+/* =================================
+   CONFIGURACIÓN GENERAL
+================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html, body {
+    width: 100%;
+    min-height: 100%;
+}
+
+body {
+    min-height: 100vh;
+    background: #080807;
+    color: #f5ead1;
+    font-family: Georgia, 'Times New Roman', serif;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    overflow-x: hidden;
+    overflow-y: auto;
+    position: relative;
+}
+
+/* =================================
+   FONDO
+================================= */
+
+.fondo {
+    position: fixed;
+    inset: 0;
+
+    background:
+        radial-gradient(
+            ellipse at 50% 45%,
+            #302514 0%,
+            #171108 40%,
+            #080807 85%
+        );
+
+    z-index: 0;
+    pointer-events: none;
+}
+
+.luz {
+    position: absolute;
+
+    width: 500px;
+    height: 500px;
+
+    background: #c49a4a;
+    filter: blur(180px);
+
+    opacity: 0.13;
+
+    top: 10%;
+    left: 50%;
+
+    transform: translateX(-50%);
+}
+
+/* =================================
+   PARTICULAS DORADAS
+================================= */
+
+#particulas {
+    position: fixed;
+    inset: 0;
+
+    width: 100%;
+    height: 100%;
+
+    pointer-events: none;
+    z-index: 1;
+}
+
+/* =================================
+   CONTENEDOR PRINCIPAL
+================================= */
+
+.contenedor {
+    position: relative;
+    z-index: 2;
+
+    width: 90%;
+    max-width: 850px;
+
+    text-align: center;
+
+    padding: 45px 20px;
+
+    animation: aparecer 1.5s ease;
+}
+
+@keyframes aparecer {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* =================================
+   TEXTOS
+================================= */
+
+.subtitulo {
+    color: #c6a15a;
+
+    letter-spacing: 6px;
+    font-size: 11px;
+
+    margin-bottom: 25px;
+}
+
+h1 {
+    color: #f1dfba;
+
+    font-size: clamp(30px, 5vw, 53px);
+    font-weight: normal;
+
+    margin-bottom: 25px;
+}
+
+.separador {
+    width: 90px;
+    height: 1px;
+
+    background: linear-gradient(
+        to right,
+        transparent,
+        #c6a15a,
+        transparent
+    );
+
+    margin: 0 auto 35px;
+}
+
+.etiqueta {
+    color: #c6a15a;
+
+    letter-spacing: 5px;
+    font-size: 12px;
+
+    margin-bottom: 35px;
+}
+
+/* =================================
+   CONTADOR
+================================= */
+
+.contador {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    gap: clamp(12px, 4vw, 45px);
+
+    flex-wrap: wrap;
+}
+
+.bloque {
+    min-width: 100px;
+
+    display: flex;
+    flex-direction: column;
+
+    gap: 12px;
+}
+
+.bloque span {
+    font-size: clamp(38px, 7vw, 65px);
+
+    color: #d9b76e;
+
+    text-shadow:
+        0 0 10px rgba(217, 183, 110, 0.2),
+        0 0 25px rgba(217, 183, 110, 0.15);
+
+    font-weight: normal;
+    font-variant-numeric: tabular-nums;
+}
+
+.bloque small {
+    color: #a99570;
+
+    font-size: 10px;
+    letter-spacing: 3px;
+}
+
+/* =================================
+   MENSAJE
+================================= */
+
+#mensaje {
+    color: #c6ad7c;
+
+    font-size: 14px;
+
+    margin-top: 40px;
+
+    letter-spacing: 1px;
+}
+
+/* =================================
+   BOTÓN
+================================= */
+
+.boton-regalo {
+    display: inline-block;
+
+    margin-top: 40px;
+
+    padding: 15px 30px;
+
+    border: 1px solid #b99553;
+
+    color: #dfc38d;
+    text-decoration: none;
+
+    font-family: Arial, sans-serif;
+    font-size: 11px;
+
+    letter-spacing: 3px;
+
+    transition: all 0.4s ease;
+}
+
+.boton-regalo span {
+    margin-left: 10px;
+}
+
+.boton-regalo:hover {
+    background: #c6a15a;
+
+    color: #100d08;
+
+    box-shadow:
+        0 0 15px rgba(198, 161, 90, 0.2),
+        0 0 30px rgba(198, 161, 90, 0.2);
+}
+
+/* =================================
+   FIRMA
+================================= */
+
+.firma {
+    margin-top: 65px;
+
+    color: #756346;
+
+    font-size: 9px;
+    letter-spacing: 4px;
+}
+
+/* =================================
+   CELULARES
+================================= */
+
+@media (max-width: 500px) {
+
+    body {
+        min-height: 100vh;
+    }
+
+    .contenedor {
+        width: 100%;
+        padding: 35px 15px;
+    }
+
+    h1 {
+        font-size: 34px;
+    }
+
+    .subtitulo {
+        letter-spacing: 4px;
+    }
+
+    .contador {
+        gap: 25px 10px;
+    }
+
+    .bloque {
+        min-width: 125px;
+    }
+
+    .bloque span {
+        font-size: 43px;
+    }
+
+    .firma {
+        margin-top: 45px;
+    }
+
+}
+
+/* =================================
+   DECORACIONES NAVIDEÑAS
+================================= */
+
+.navidad {
+    position: fixed;
+    bottom: 0;
+    z-index: 2;
+    width: 180px;
+    height: 180px;
+    pointer-events: none;
+}
+
+.navidad.izquierda {
+    left: 15px;
+}
+
+.navidad.derecha {
+    right: 15px;
+    transform: scaleX(-1);
+}
+
+.arbol {
+    position: absolute;
+    bottom: 12px;
+    left: 15px;
+    font-size: 85px;
+    filter: drop-shadow(0 0 12px rgba(212, 175, 55, 0.3));
+}
+
+.estrella {
+    position: absolute;
+    color: #d9b76e;
+    text-shadow: 0 0 12px #c6a15a;
+    animation: brillar 2s infinite alternate;
+}
+
+.estrella1 {
+    top: 25px;
+    left: 100px;
+    font-size: 25px;
+}
+
+.estrella2 {
+    top: 75px;
+    left: 65px;
+    font-size: 18px;
+}
+
+.nieve {
+    position: absolute;
+    top: 15px;
+    left: 35px;
+    color: #e5d4aa;
+    font-size: 23px;
+    animation: caer 4s infinite ease-in-out;
+}
+
+@keyframes brillar {
+    from {
+        opacity: 0.4;
+        transform: scale(0.8);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1.2);
+    }
+}
+
+@keyframes caer {
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(15px);
+    }
+}
+
+/* CELULARES */
+
+@media (max-width: 500px) {
+    .navidad {
+        transform: scale(0.7);
+        transform-origin: bottom left;
+    }
+
+    .navidad.derecha {
+        transform: scaleX(-1) scale(0.7);
+        transform-origin: bottom right;
+    }
+}
+
+/* =====================================
+   DECORACION NAVIDEÑA COMPLETA
+===================================== */
+
+.navidad {
+    position: fixed;
+    bottom: 0;
+    width: 220px;
+    height: 210px;
+    z-index: 3;
+    pointer-events: none;
+}
+
+.navidad.izquierda {
+    left: 10px;
+}
+
+.navidad.derecha {
+    right: 10px;
+    transform: scaleX(-1);
+}
+
+/* ARBOL */
+
+.arbol {
+    position: absolute;
+    bottom: 5px;
+    left: 15px;
+    font-size: 90px;
+    filter: drop-shadow(0 0 12px rgba(212,175,55,0.35));
+}
+
+/* REGALOS */
+
+.regalo {
+    position: absolute;
+    font-size: 35px;
+    animation: flotar 3s ease-in-out infinite;
+}
+
+.regalo1 {
+    bottom: 15px;
+    left: 105px;
+}
+
+.regalo2 {
+    bottom: 20px;
+    left: 145px;
+    font-size: 29px;
+    animation-delay: 0.5s;
+}
+
+.regalo3 {
+    bottom: 65px;
+    left: 110px;
+    font-size: 25px;
+    animation-delay: 1s;
+}
+
+/* BASTON DE CARAMELO */
+
+.baston {
+    position: absolute;
+    bottom: 105px;
+    left: 25px;
+    font-size: 32px;
+    transform: rotate(-20deg);
+}
+
+/* CAMPANAS */
+
+.campana {
+    position: absolute;
+    bottom: 115px;
+    left: 145px;
+    font-size: 28px;
+    animation: balanceo 3s infinite ease-in-out;
+}
+
+/* ESTRELLAS */
+
+.estrella {
+    position: absolute;
+    color: #d9b76e;
+    text-shadow: 0 0 12px #d9b76e;
+    animation: brillar 2s infinite alternate;
+}
+
+.estrella1 {
+    top: 10px;
+    left: 100px;
+    font-size: 28px;
+}
+
+.estrella2 {
+    top: 55px;
+    left: 160px;
+    font-size: 20px;
+}
+
+.estrella3 {
+    top: 90px;
+    left: 85px;
+    font-size: 17px;
+}
+
+/* ESFERAS */
+
+.esfera {
+    position: absolute;
+    top: 35px;
+    left: 35px;
+    font-size: 20px;
+    filter: drop-shadow(0 0 8px rgba(255,180,80,0.5));
+}
+
+/* NIEVE */
+
+.nieve {
+    position: absolute;
+    top: 5px;
+    left: 25px;
+    color: #e9d8ae;
+    font-size: 25px;
+    animation: caer 4s infinite ease-in-out;
+}
+
+/* ANIMACIONES */
+
+@keyframes flotar {
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-7px);
+    }
+}
+
+@keyframes brillar {
+    from {
+        opacity: 0.4;
+        transform: scale(0.8);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1.2);
+    }
+}
+
+@keyframes caer {
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(15px);
+    }
+}
+
+@keyframes balanceo {
+    0%, 100% {
+        transform: rotate(-10deg);
+    }
+
+    50% {
+        transform: rotate(10deg);
+    }
+}
+
+/* ADAPTACION A CELULARES */
+
+@media (max-width: 500px) {
+
+    .navidad {
+        transform: scale(0.65);
+        transform-origin: bottom left;
+    }
+
+    .navidad.derecha {
+        transform: scaleX(-1) scale(0.65);
+        transform-origin: bottom right;
+    }
+
+}

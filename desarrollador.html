@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Desarrolladores</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            font-family: Georgia, serif;
+            background:
+                radial-gradient(circle at 50% 20%, #393022 0%, transparent 45%),
+                linear-gradient(135deg, #111111, #1c1914, #080706);
+            color: #e8dfd0;
+            overflow-x: hidden;
+        }
+
+        /* FONDO ANIMADO */
+
+        .fondo {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            overflow: hidden;
+            z-index: 0;
+        }
+
+        .luz {
+            position: absolute;
+            width: 350px;
+            height: 350px;
+            border-radius: 50%;
+            filter: blur(110px);
+            opacity: 0.18;
+            animation: movimiento 8s infinite alternate;
+        }
+
+        .luz1 {
+            background: #b9a477;
+            top: 10%;
+            left: -100px;
+        }
+
+        .luz2 {
+            background: #d6bd8a;
+            bottom: 0;
+            right: -100px;
+            animation-delay: 2s;
+        }
+
+        @keyframes movimiento {
+            from {
+                transform: translate(0, 0);
+            }
+            to {
+                transform: translate(100px, 70px);
+            }
+        }
+
+        /* CONTENIDO */
+
+        .contenedor {
+            position: relative;
+            z-index: 1;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 50px 20px 100px;
+        }
+
+        .titulo {
+            font-size: 38px;
+            letter-spacing: 8px;
+            text-align: center;
+            color: #e8dfd0;
+            text-shadow: 0 0 20px #b9a477;
+            margin-bottom: 65px;
+        }
+
+        /* TARJETAS */
+
+        .tarjetas {
+            display: flex;
+            justify-content: center;
+            gap: 35px;
+            flex-wrap: wrap;
+            width: 100%;
+        }
+
+        .tarjeta {
+            width: 300px;
+            min-height: 260px;
+            padding: 35px 25px;
+
+            background: linear-gradient(
+                145deg,
+                rgba(48, 42, 31, 0.8),
+                rgba(15, 13, 10, 0.95)
+            );
+
+            border: 1px solid rgba(185, 164, 119, 0.4);
+            border-radius: 15px;
+
+            text-align: center;
+
+            box-shadow:
+                0 0 25px rgba(185, 164, 119, 0.08),
+                inset 0 0 20px rgba(185, 164, 119, 0.04);
+
+            transition: 0.4s;
+        }
+
+        .tarjeta:hover {
+            transform: translateY(-10px);
+            border-color: #b9a477;
+            box-shadow: 0 0 30px rgba(185, 164, 119, 0.25);
+        }
+
+        .numero {
+            font-size: 14px;
+            color: #b9a477;
+            letter-spacing: 5px;
+            margin-bottom: 25px;
+        }
+
+        .nombre {
+            font-size: 29px;
+            letter-spacing: 3px;
+            margin-bottom: 20px;
+            color: #ffffff;
+        }
+
+        .linea {
+            width: 55px;
+            height: 2px;
+            background: #b9a477;
+            margin: 0 auto 22px;
+            box-shadow: 0 0 10px #b9a477;
+        }
+
+        .descripcion {
+            font-size: 16px;
+            line-height: 1.8;
+            color: #c1b8a8;
+        }
+
+        /* BOTÓN VOLVER */
+
+        #volver {
+            position: fixed;
+            bottom: 25px;
+            right: 25px;
+            z-index: 10;
+
+            padding: 13px 25px;
+
+            background: rgba(20, 18, 14, 0.9);
+            border: 1px solid #b9a477;
+            border-radius: 8px;
+
+            color: #e8dfd0;
+            font-size: 13px;
+            letter-spacing: 2px;
+
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        #volver:hover {
+            background: #b9a477;
+            color: #111;
+            box-shadow: 0 0 20px #b9a477;
+            transform: translateY(-3px);
+        }
+
+        /* MÓVILES */
+
+        @media (max-width: 600px) {
+            .titulo {
+                font-size: 27px;
+                letter-spacing: 5px;
+            }
+
+            .tarjeta {
+                width: min(100%, 320px);
+            }
+
+            #volver {
+                right: 12px;
+                bottom: 12px;
+            }
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <div class="fondo">
+        <div class="luz luz1"></div>
+        <div class="luz luz2"></div>
+    </div>
+
+    <main class="contenedor">
+
+        <h1 class="titulo">DESARROLLADORES</h1>
+
+        <section class="tarjetas">
+
+            <div class="tarjeta">
+
+                <div class="numero">01 / DISEÑO</div>
+
+                <h2 class="nombre">NEREA</h2>
+
+                <div class="linea"></div>
+
+                <p class="descripcion">
+                    Responsable de la selección,
+                    organización y presentación
+                    de las fotografías del proyecto.
+                </p>
+
+            </div>
+
+            <div class="tarjeta">
+
+                <div class="numero">02 / DESARROLLO</div>
+
+                <h2 class="nombre">JANKO</h2>
+
+                <div class="linea"></div>
+
+                <p class="descripcion">
+                    Responsable del desarrollo,
+                    programación y diseño del
+                    resto del proyecto.
+                </p>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- BOTÓN VOLVER -->
+
+    <button id="volver" onclick="window.location.href='./carta.html'">
+        VOLVER
+    </button>
+
+</body>
+</html>

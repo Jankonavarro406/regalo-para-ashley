@@ -1,0 +1,530 @@
+
+/* =========================
+   CONFIGURACIÓN GENERAL
+========================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    width: 100%;
+    min-height: 100%;
+}
+
+body {
+    width: 100%;
+    min-height: 100vh;
+    background: #111111;
+    color: #e8dfd0;
+    font-family: Georgia, serif;
+
+    display: grid;
+    place-items: center;
+
+    padding: 30px 15px;
+    overflow-x: hidden;
+}
+
+/* =========================
+   FONDO
+========================= */
+
+.fondo {
+    position: fixed;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 1;
+}
+
+.luz {
+    position: absolute;
+    width: 500px;
+    height: 500px;
+    background: radial-gradient(
+        circle,
+        #a58b6020,
+        transparent 70%
+    );
+    top: -200px;
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+/* =========================
+   CONTENEDOR PRINCIPAL
+========================= */
+
+.contenedor {
+    position: relative;
+    z-index: 2;
+
+    width: 100%;
+    max-width: 600px;
+
+    margin: 0 auto;
+    text-align: center;
+    justify-self: center;
+}
+
+/* =========================
+   TÍTULOS
+========================= */
+
+.subtitulo {
+    font-family: Arial, sans-serif;
+    font-size: 10px;
+    letter-spacing: 6px;
+    color: #b9a477;
+}
+
+h1 {
+    font-size: 65px;
+    font-weight: normal;
+    margin-top: 25px;
+    letter-spacing: 2px;
+}
+
+.linea {
+    width: 60px;
+    height: 1px;
+    background: #b9a477;
+    margin: 25px auto;
+}
+
+.introduccion {
+    color: #aaa49a;
+    font-size: 15px;
+    line-height: 1.8;
+}
+
+/* =========================
+   SOBRE
+========================= */
+
+.sobre {
+    width: 190px;
+    height: 125px;
+
+    border: 1px solid #8c7956;
+
+    margin: 55px auto 30px;
+
+    position: relative;
+
+    background: linear-gradient(
+        145deg,
+        #292722,
+        #171614
+    );
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    transition: .5s;
+
+    box-shadow: 0 15px 40px #0008;
+}
+
+.sobre:hover {
+    transform: translateY(-7px);
+}
+
+.sello {
+    width: 43px;
+    height: 43px;
+
+    border: 1px solid #b9a477;
+    border-radius: 50%;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    color: #b9a477;
+    font-size: 20px;
+}
+
+/* =========================
+   BOTONES
+========================= */
+
+button {
+    padding: 15px 35px;
+
+    border: 1px solid #b9a477;
+    background: transparent;
+
+    color: #e8dfd0;
+    font-size: 10px;
+    letter-spacing: 4px;
+
+    cursor: pointer;
+    transition: .4s;
+}
+
+button:hover {
+    background: #b9a477;
+    color: #111;
+}
+
+/* =========================
+   CARTA
+========================= */
+
+.carta {
+    display: none;
+
+    width: 100%;
+    max-width: 600px;
+
+    margin: 45px auto;
+
+    background: #e8dfd0;
+    color: #27241f;
+
+    padding: 50px 45px;
+
+    text-align: left;
+
+    box-shadow: 0 20px 60px #0009;
+
+    animation: aparecer .8s ease;
+}
+
+.numero {
+    font-family: Arial, sans-serif;
+    font-size: 9px;
+    letter-spacing: 4px;
+    color: #9c8456;
+}
+
+.carta h2 {
+    font-size: 38px;
+    font-weight: normal;
+    margin-top: 30px;
+}
+
+.linea-carta {
+    width: 45px;
+    height: 1px;
+    background: #a58b60;
+    margin: 25px 0;
+}
+
+.carta p {
+    font-size: 15px;
+    line-height: 2;
+    margin-bottom: 22px;
+    color: #514b42;
+}
+
+.despedida {
+    margin-top: 45px;
+    text-align: right;
+    color: #76664b;
+    line-height: 2;
+}
+
+.despedida strong {
+    display: block;
+    font-size: 25px;
+    font-weight: normal;
+    color: #27241f;
+}
+
+/* SEPARADOR DE FIRMA */
+
+.separador-firma {
+    width: 100%;
+    height: 12px;
+
+    margin: 0 auto 25px;
+
+    background: linear-gradient(
+        to right,
+        transparent,
+        #a58b60,
+        #d6bd8a,
+        #a58b60,
+        transparent
+    );
+
+    opacity: .8;
+}
+
+/* BOTÓN CERRAR */
+
+#cerrar {
+    display: block;
+    margin: 40px auto 0;
+
+    color: #514b42;
+    border-color: #9c8456;
+}
+
+/* =========================
+   FOOTER
+========================= */
+
+footer {
+    margin-top: 65px;
+
+    color: #777064;
+
+    font-family: Arial, sans-serif;
+    font-size: 9px;
+    letter-spacing: 4px;
+    text-align: center;
+}
+
+/* =========================
+   ANIMACIÓN CARTA
+========================= */
+
+@keyframes aparecer {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* =========================
+   DECORACIONES
+========================= */
+
+.luces {
+    position: absolute;
+    display: flex;
+    gap: 35px;
+    padding: 15px;
+    z-index: 1;
+}
+
+.luces-1 {
+    top: 0;
+    left: 5%;
+    transform: rotate(8deg);
+}
+
+.luces-2 {
+    top: 12%;
+    right: 3%;
+    transform: rotate(-12deg);
+}
+
+.luces span {
+    width: 9px;
+    height: 13px;
+
+    border-radius: 50%;
+
+    background: #d8b66a;
+
+    box-shadow:
+        0 0 8px #d8b66a,
+        0 0 18px #d8b66a;
+
+    animation: parpadeo 2s infinite alternate;
+}
+
+.luces span:nth-child(2) {
+    background: #d7a66e;
+    box-shadow: 0 0 12px #d7a66e;
+    animation-delay: .5s;
+}
+
+.luces span:nth-child(3) {
+    background: #f0dca0;
+    box-shadow: 0 0 12px #f0dca0;
+    animation-delay: 1s;
+}
+
+.luces span:nth-child(4) {
+    animation-delay: .7s;
+}
+
+.luces span:nth-child(5) {
+    animation-delay: 1.3s;
+}
+
+/* =========================
+   DESTELLOS
+========================= */
+
+.destello {
+    position: absolute;
+    color: #c9aa70;
+    opacity: .5;
+
+    animation: flotar 4s infinite ease-in-out;
+}
+
+.d1 {
+    top: 18%;
+    left: 12%;
+    font-size: 22px;
+}
+
+.d2 {
+    top: 35%;
+    right: 10%;
+    font-size: 27px;
+    animation-delay: 1s;
+}
+
+.d3 {
+    top: 65%;
+    left: 7%;
+    font-size: 18px;
+    animation-delay: 2s;
+}
+
+.d4 {
+    top: 78%;
+    right: 15%;
+    font-size: 24px;
+    animation-delay: .5s;
+}
+
+.d5 {
+    top: 48%;
+    left: 88%;
+    font-size: 17px;
+    animation-delay: 1.5s;
+}
+
+.d6 {
+    top: 88%;
+    left: 25%;
+    font-size: 20px;
+    animation-delay: 2.5s;
+}
+
+/* =========================
+   ANIMACIONES DECORATIVAS
+========================= */
+
+@keyframes parpadeo {
+    from {
+        opacity: .35;
+        filter: brightness(.7);
+    }
+
+    to {
+        opacity: 1;
+        filter: brightness(1.5);
+    }
+}
+
+@keyframes flotar {
+    0%, 100% {
+        transform: translateY(0) rotate(0deg);
+        opacity: .3;
+    }
+
+    50% {
+        transform: translateY(-12px) rotate(25deg);
+        opacity: .9;
+    }
+}
+
+/* =========================
+   BOTÓN VOLVER
+========================= */
+
+.boton-volver {
+    display: block;
+    width: fit-content;
+
+    margin: 25px auto;
+    padding: 10px 25px;
+
+    border: 1px solid #b9a477;
+    background: transparent;
+
+    color: #b9a477;
+
+    font-family: Arial, sans-serif;
+    font-size: 10px;
+    letter-spacing: 3px;
+
+    text-decoration: none;
+    transition: .3s;
+}
+
+.boton-volver:hover {
+    background: #b9a477;
+    color: #111;
+}
+
+/* =========================
+   BOTÓN DESARROLLADOR
+========================= */
+
+.boton-desarrollador {
+    display: block;
+    width: fit-content;
+
+    margin: 25px auto;
+    padding: 10px 25px;
+
+    border: 1px solid #b9a477;
+    background: transparent;
+
+    color: #b9a477;
+
+    font-family: Arial, sans-serif;
+    font-size: 10px;
+    letter-spacing: 3px;
+
+    text-decoration: none;
+    transition: .3s;
+}
+
+.boton-desarrollador:hover {
+    background: #b9a477;
+    color: #111;
+}
+
+/* =========================
+   RESPONSIVE
+========================= */
+
+@media (max-width: 650px) {
+
+    .contenedor {
+        width: 100%;
+    }
+
+    h1 {
+        font-size: 48px;
+    }
+
+    .carta {
+        padding: 35px 25px;
+    }
+
+    .carta h2 {
+        font-size: 30px;
+    }
+
+    .luces {
+        gap: 20px;
+    }
+}
+
+@media (max-height: 700px) {
+    body {
+        align-items: start;
+    }
+}
