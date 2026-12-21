@@ -23,15 +23,17 @@ function actualizarContador() {
 
     if (diferencia <= 0) {
 
-        dias.textContent = "00";
-        horas.textContent = "00";
-        minutos.textContent = "00";
-        segundos.textContent = "00";
+    dias.textContent = "00";
+    horas.textContent = "00";
+    minutos.textContent = "00";
+    segundos.textContent = "00";
 
-        mensaje.textContent = "EL MOMENTO HA LLEGADO";
+    mensaje.textContent = "EL MOMENTO HA LLEGADO";
 
-        return;
-    }
+    document.querySelector(".contador").classList.add("contador-finalizado");
+
+    return;
+}
 
     const d = Math.floor(diferencia / 86400000);
     const h = Math.floor((diferencia / 3600000) % 24);
